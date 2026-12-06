@@ -1,4 +1,4 @@
-/* sshterm.c — an SSH terminal: <ssh.h> and <vt100.h> in one program in bank 0
+/* sshterm.c — an SSH terminal: <ssh.h> and <vt100.h>, in bank 0 and SSHTERM.OV1
  *
  *     RUN "SSHTERM"
  *
@@ -7,7 +7,8 @@
  * or copy ssh-keygen -t ed25519's, without a passphrase, to the disk;
  * RETURN: none), starts the network (DHCP), connects, shows the server's
  * host key (its SHA-256, in hex: compare with ssh-keygen -lf -E sha256),
- * logs in with the key (ssh_auth_publickey), or with a password (not
+ * checks it against KNOWN_HOSTS on drive 8 (OpenSSH's lines: a new host's
+ * key kept after 'y', a changed one refused), logs in with the key (ssh_auth_publickey), or with a password (not
  * shown) when there is no key or the server refuses it, and opens a shell
  * as an xterm of 80 x 25. What the shell sends goes through the terminal (vt_write, its
  * queries answered by vt_reply), the keyboard goes to it (vt_key): cursor
@@ -18,7 +19,10 @@
  * screen at $0800 and BASIC's variables; the screen goes to bank 5
  * (vt_screen); NET_FRAME_SIZE(590) puts the frames at $1600; the 8-bit
  * stack in page 1; MEGA65_RAM_C000 (<mega65.h>) adds $C000-$CFFF to the
- * program's RAM. So once the terminal is up the program does not return
+ * program's RAM; the code used only before the shell runs in a mapped
+ * overlay (known() is __far; the Makefile's ln45 --far-object adds the
+ * library's known-hosts file, key file reader and Ed25519 signing), kept in
+ * bank 5 from SSHTERM.OV1. So once the terminal is up the program does not return
  * to BASIC: when the shell ends (or the connection fails) it shows the
  * screen for a moment (an error: until a key), points the VIC at $0800
  * again and resets the machine.
@@ -222,6 +226,33 @@ static unsigned char pump(void) {
     return 0;
 }
 
+#ifndef DEMO
+/* The host's key against KNOWN_HOSTS on drive 8 (OpenSSH's lines, #914): a
+ * __far function, run in a mapped overlay (SSHTERM.OV1 on the disk), so the
+ * program still fits bank 0. Returns 0 to go on, else the exit's delay. */
+static __far unsigned int known(unsigned int port) {
+    unsigned char k;
+    signed int r = ssh_known_host(&c, "known_hosts", 8, host, port);
+    if (r == SSH_HOST_KNOWN) {
+        msg(a"(a known host)\r\n");
+        return 0;
+    }
+    if (r == SSH_HOST_CHANGED) {
+        msg(a"\r\nTHE HOST KEY HAS CHANGED: someone may be answering in the\r\n"
+            a"host's place. Not logging in (KNOWN_HOSTS has the old key).");
+        return 1;
+    }
+    msg(r < 0 ? a"(KNOWN_HOSTS not read: a drive error)\r\n" : a"a new host: ");
+    msg(a"keep its key in KNOWN_HOSTS (y/n)? ");
+    while ((k = input_key()) != 'y' && k != 'n')
+        ;
+    if (k == 'n') return 1;
+    if (ssh_known_host_add(&c, "known_hosts", 8, host, port)) msg(a"(not saved: a drive error)");
+    msg(a"\r\n");
+    return 0;
+}
+#endif
+
 #ifdef DEMO
 /* cmd sent, then what comes for ms milliseconds */
 static void run(const unsigned char *cmd, unsigned int n, unsigned int ms) {
@@ -342,6 +373,7 @@ int main(void) {
         vt_write(&vt, buf, 2);
     }
     msg(a"\r\n");
+    if (known(port)) finish(0);
 #endif
 #ifdef DEMO
     for (r = 0; r < 32; r++) key.seed[r] = (unsigned char)(0x40 + r);
