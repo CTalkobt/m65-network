@@ -174,8 +174,9 @@ static char to_ascii(char ch) {
     return ch;
 }
 
-/* a line typed, in ASCII (show 1), as typed (2: a file name) or not shown
- * (0: the password); RETURN ends it */
+/* a line typed, kept as typed (cc45's PETSCII: <ssh.h> sends the user and
+ * the password's letters as ASCII itself, the DOS takes a file name so),
+ * shown in ASCII (show 1) or not (0: the password); RETURN ends it */
 static void ask(const unsigned char *prompt, char *to, unsigned char size, unsigned char show) {
     unsigned char key, i = 0;
     msg(prompt);
@@ -187,9 +188,11 @@ static void ask(const unsigned char *prompt, char *to, unsigned char size, unsig
             }
         } else if (key >= 0x20 && key < 0x80 || key >= 0xC1 && key <= 0xDA) {
             if (i < size - 1) {
-                to[i] = to_ascii((char)key);
-                if (show) vt_write(&vt, (const unsigned char *)to + i, 1);
-                if (show == 2) to[i] = (char)key;
+                to[i] = (char)key;
+                if (show) {
+                    char ch = to_ascii((char)key);
+                    vt_write(&vt, (const unsigned char *)&ch, 1);
+                }
                 i++;
             }
         }
@@ -327,7 +330,7 @@ int main(void) {
     msg(a"ssh terminal\r\n\n");
     ask(a"host (a.b.c.d[:port]): ", host, sizeof host, 1);
     ask(a"user: ", user, sizeof user, 1);
-    ask(a"private key file on drive 8 (return: a password): ", kfile, sizeof kfile, 2);
+    ask(a"private key file on drive 8 (return: a password): ", kfile, sizeof kfile, 1);
     /* the key read before the network starts */
     if (kfile[0] && ssh_key_load(&key, 0, 0, kfile, 8)) {
         msg(a"the key not read (errno ");
