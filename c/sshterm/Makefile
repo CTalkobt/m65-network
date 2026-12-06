@@ -1,4 +1,4 @@
-# sshterm — an SSH terminal (<ssh.h> and <vt100.h>, one program in bank 0)
+# sshterm — an SSH terminal (<ssh.h> and <vt100.h>, bank 0 and an overlay file)
 #
 # Usage:
 #   make              Build sshterm.prg and sshterm.d81 (SSHTERM on it)
@@ -21,15 +21,21 @@ TARGET = sshterm.prg
 all: $(TARGET) sshterm.d81
 
 sshterm.o45: sshterm.c
-	$(CC45) -O2 $(INCLUDES) -c sshterm.c -o sshterm.o45
+	$(CC45) -O2 -ffunction-sections $(INCLUDES) -c sshterm.c -o sshterm.o45
+
+# The code used only before the shell, kept in far memory (ln45 --far-object):
+# the known-hosts file, the key file's reader, Ed25519 signing; with known(),
+# a __far function, in SSHTERM.OV1 (on the disk with the program)
+FAR = --far-object=_ssh_known_host,___ssh_kd_begin,_ed25519_sign
 
 $(TARGET): sshterm.o45 $(STDLIB)
-	$(LN45) -basic -o $(TARGET) sshterm.o45 $(STDLIB)
+	$(LN45) -basic $(FAR) -o $(TARGET) sshterm.o45 $(STDLIB)
 
 sshterm.d81: $(TARGET)
 	rm -f sshterm.d81
 	$(DISK45) create sshterm.d81 -n "SSH TERMINAL" -i "45"
 	$(DISK45) add sshterm.d81 $(TARGET) "SSHTERM"
+	$(DISK45) add sshterm.d81 sshterm.ov1 "SSHTERM.OV1"
 
 # (always rebuilt: PC_IP is compiled in)
 demo-prg:
@@ -41,4 +47,4 @@ demo:
 	./demo.sh
 
 clean:
-	rm -f sshterm.o45 sshterm_demo.o45 *.o45.s45 $(TARGET) sshterm_demo.prg sshterm.d81
+	rm -f sshterm.o45 sshterm_demo.o45 *.o45.s45 $(TARGET) sshterm_demo.prg sshterm.d81 sshterm.ov1 sshterm.ovd

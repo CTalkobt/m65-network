@@ -1,7 +1,7 @@
 # sshterm
 
 An SSH terminal on the MEGA65: `<ssh.h>` (SSH-2, curve25519, ed25519, chacha20-poly1305) and `<vt100.h>` (an xterm of
-80 x 25) in one program in bank 0, no overlays.
+80 x 25): a program in bank 0 and its overlay file `SSHTERM.OV1`, which it loads at start (both on the disk).
 
 ```
 RUN "SSHTERM"
@@ -9,7 +9,10 @@ RUN "SSHTERM"
 
 It asks for the host (`a.b.c.d`, with `:port` after it if not 22), the user and a private key's file on drive 8
 (RETURN: none), starts the network (DHCP), connects, shows the server's host key (its SHA-256 in hex: compare with
-`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub -E sha256` on the server), logs in and opens a shell. The key is an
+`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub -E sha256` on the server) and checks it against `KNOWN_HOSTS` on
+drive 8 (OpenSSH's `known_hosts` lines, so entries copy to and from a PC's, `disk45 add sshterm.d81 known.seq
+KNOWN_HOSTS`): a known host goes on; a new one is kept after you answer `y` (the file made when there is none); a
+host whose key is not the one kept is refused (someone may be answering in its place). Then it logs in and opens a shell. The key is an
 Ed25519 key without a passphrase in OpenSSH's file format: `ssh-keygen -t ed25519 -N ''` on a PC, copied to the disk
 as a SEQ file (`cp ~/.ssh/id_ed25519 key.seq; disk45 add sshterm.d81 key.seq ID_ED25519`), with its `.pub` line in the server's `~/.ssh/authorized_keys`.
 Without a key, or when the server refuses it, it asks for the password (not shown). The cursor keys,
@@ -18,7 +21,9 @@ resets the MEGA65.
 
 To fit bank 0 it takes memory BASIC would otherwise use (`SSH_LOW_RAM`; the screen moved to bank 5 with `vt_screen`;
 its buffers at `$1AA0` and `$1D00`; `$C000`-`$CFFF` as RAM with `<mega65.h>`'s `MEGA65_RAM_C000`), so it never returns to BASIC: it resets the machine at the end, or after an error
-and a key. Host names are not looked up (DNS would not fit beside the terminal): give the address.
+and a key. The code used only before the shell is kept in far memory and run in a mapped overlay: the known-hosts
+check (`known()`, a `__far` function) and, with ln45's `--far-object`, the library's known-hosts file, key file reader
+and Ed25519 signing. Host names are not looked up (DNS would not fit beside the terminal): give the address.
 
 ```
 make              Build sshterm.prg and sshterm.d81
