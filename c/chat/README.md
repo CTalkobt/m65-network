@@ -25,4 +25,4 @@ make clean        Remove build artifacts
 
 Without a disk: send it with `etherload -r chat.prg` and type `RUN : REM 192.168.1.96`.
 
-More: [doc/examples](../../../doc/examples/README.md#chat).
+More: [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md#chat).

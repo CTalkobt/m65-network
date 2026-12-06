@@ -41,4 +41,4 @@ server). `demo.sh` (`make demo`) checks it on a MEGA65: `examples/c/sshterm`'s O
 in with the key (its seed `$20`...`$3F` compiled in). Needs docker, etherload and a firewall letting TCP 2222 and UDP 6666
 in.
 
-More: [doc/examples](../../../doc/examples/README.md#sshkeys).
+More: [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md#sshkeys).

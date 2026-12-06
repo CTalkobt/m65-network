@@ -15,4 +15,4 @@ make              Build weather.prg and weather.d81
 make clean        Remove build artifacts
 ```
 
-More: [doc/examples](../../../doc/examples/README.md#weather).
+More: [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md#weather).

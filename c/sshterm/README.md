@@ -41,4 +41,4 @@ real hardware, `demo.sh` (`make demo`) runs it unattended:
 
 Needs docker, etherload and a firewall letting TCP 2222 and UDP 6666 in.
 
-More: [doc/examples](../../../doc/examples/README.md#sshterm).
+More: [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md#sshterm).

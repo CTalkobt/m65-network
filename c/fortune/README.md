@@ -26,4 +26,4 @@ make demo         The unattended check on a MEGA65 (demo.sh; etherload, UDP port
 make clean        Remove build artifacts
 ```
 
-More: [doc/examples](../../../doc/examples/README.md#fortune).
+More: [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md#fortune).

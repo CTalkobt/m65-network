@@ -9,12 +9,7 @@
 #   RUN : REM WWW.CNN.COM
 
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
-LN45 = $(ROOT)/bin/ln45
-DISK45 = $(ROOT)/bin/disk45
-STDLIB = $(ROOT)/lib/build/c45.lib
-INCLUDES = -I$(ROOT)/lib/include
-
+include $(ROOT:%/..=%)/tools.mk
 TARGET = ping.prg
 
 .PHONY: all clean

@@ -20,4 +20,4 @@ make clean        Remove build artifacts
 
 Without a disk: send it with `etherload -r ntptime.prg` and type `RUN : REM POOL.NTP.ORG, -5`.
 
-More: [doc/examples](../../../doc/examples/README.md#ntptime).
+More: [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md#ntptime).

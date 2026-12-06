@@ -7,12 +7,7 @@
 # On a MEGA65 with the disk mounted:  RUN "CHAT" : REM 192.168.1.96
 
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
-LN45 = $(ROOT)/bin/ln45
-DISK45 = $(ROOT)/bin/disk45
-STDLIB = $(ROOT)/lib/build/c45.lib
-INCLUDES = -I$(ROOT)/lib/include
-
+include $(ROOT:%/..=%)/tools.mk
 TARGET = chat.prg
 
 .PHONY: all clean demo demo-prg

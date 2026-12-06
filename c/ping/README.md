@@ -18,4 +18,4 @@ make clean        Remove build artifacts
 
 Without a disk: send it with `etherload -r ping.prg` and type `RUN : REM WWW.CNN.COM`.
 
-More: [doc/examples](../../../doc/examples/README.md#ping).
+More: [doc/examples](https://github.com/CTalkobt/M65Compiler/blob/main/doc/examples/README.md#ping).

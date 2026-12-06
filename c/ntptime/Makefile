@@ -11,12 +11,7 @@
 #   RUN : REM POOL.NTP.ORG, -5
 
 ROOT = ../../..
-CC45 = $(ROOT)/bin/cc45
-LN45 = $(ROOT)/bin/ln45
-DISK45 = $(ROOT)/bin/disk45
-STDLIB = $(ROOT)/lib/build/c45.lib
-INCLUDES = -I$(ROOT)/lib/include
-
+include $(ROOT:%/..=%)/tools.mk
 TARGET = ntptime.prg
 
 .PHONY: all clean check
