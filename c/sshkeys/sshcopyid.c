@@ -20,7 +20,7 @@
  * cryptography work areas below the program (BASIC's run-time stack, the
  * KERNAL's screen at $0800, BASIC's variables), so the text goes to a
  * <vt100.h> screen in bank 5, and the program ends with a reset;
- * MEGA65_RAM_C000 (<mega65.h>) gives it $C000-$CFFF too.
+ * $C000-$CFFF is its RAM too (as every program's).
  *
  * -DDEMO (make demo-prg, run by demo.sh): no keyboard and no disk; against
  * the OpenSSH container on PC_IP (examples/c/sshterm's: port 2222, user
@@ -48,7 +48,6 @@
 NET_FRAME_SIZE(590);
 NET_SOCKETS(3, 1024);                 /* (the demo: its UDP socket and two connections) */
 SSH_LOW_RAM;
-MEGA65_RAM_C000;                    /* $C000-$CFFF the program's too */
 #pragma cc45 max_inline_ir_size(0)  /* msg() and the like called, not copied */
 #pragma section("low1", 0x1AA0)
 #pragma section("low2", 0x1D00)

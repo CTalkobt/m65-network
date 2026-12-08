@@ -22,7 +22,7 @@ and runs ssh-copy-id's commands in a shell (the line added once). After that `ex
 private key.
 
 sshcopyid fits bank 0 as sshterm does: the SSH work areas in BASIC's memory (`SSH_LOW_RAM`), its text on a `<vt100.h>`
-screen in bank 5, `$C000`-`$CFFF` as RAM (`<mega65.h>`'s `MEGA65_RAM_C000`), and a reset at the end.
+screen in bank 5, `$C000`-`$CFFF` as RAM (as in every program), and a reset at the end.
 
 ```
 make              Build sshkeygen.prg, sshcopyid.prg and sshkeys.d81

@@ -18,8 +18,8 @@
  * areas (3.7 KB) below the program, in BASIC's run-time stack, the old
  * screen at $0800 and BASIC's variables; the screen goes to bank 5
  * (vt_screen); NET_FRAME_SIZE(590) puts the frames at $1600; the 8-bit
- * stack in page 1; MEGA65_RAM_C000 (<mega65.h>) adds $C000-$CFFF to the
- * program's RAM; the code used only before the shell runs in a mapped
+ * stack in page 1; $C000-$CFFF is the program's RAM too (as every
+ * program's); the code used only before the shell runs in a mapped
  * overlay (known() is __far; the Makefile's ln45 --far-object adds the
  * library's known-hosts file, key file reader and Ed25519 signing), kept in
  * bank 5 from SSHTERM.OV1. So once the terminal is up the program does not return
@@ -55,7 +55,6 @@
 #pragma cc45 no_stack16
 NET_FRAME_SIZE(590);
 SSH_LOW_RAM;
-MEGA65_RAM_C000;
 /* msg() and the like called, not copied into each caller: 900 bytes */
 #pragma cc45 max_inline_ir_size(0)
 /* the program's own buffers below it too: after the frames ($1600-$1A9F)

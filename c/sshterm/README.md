@@ -20,7 +20,7 @@ F1-F4, RUN/STOP (Ctrl-C) and CTRL+letter go to the shell; vi, less, top and colo
 resets the MEGA65.
 
 To fit bank 0 it takes memory BASIC would otherwise use (`SSH_LOW_RAM`; the screen moved to bank 5 with `vt_screen`;
-its buffers at `$1AA0` and `$1D00`; `$C000`-`$CFFF` as RAM with `<mega65.h>`'s `MEGA65_RAM_C000`), so it never returns to BASIC: it resets the machine at the end, or after an error
+its buffers at `$1AA0` and `$1D00`; `$C000`-`$CFFF` as RAM, as in every program), so it never returns to BASIC: it resets the machine at the end, or after an error
 and a key. The code used only before the shell is kept in far memory and run in a mapped overlay: the known-hosts
 check (`known()`, a `__far` function) and, with ln45's `--far-object`, the library's known-hosts file, key file reader
 and Ed25519 signing. Host names are not looked up (DNS would not fit beside the terminal): give the address.
