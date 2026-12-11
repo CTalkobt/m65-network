@@ -22,7 +22,7 @@ else
   M65_IN_TREE =
   ifeq ($(M65_BIN),)
     ifneq ($(filter-out clean,$(or $(MAKECMDGOALS),all)),)
-      $(error No MEGA65 toolchain: build the compiler (these examples are its submodule examples/: make in m65compiler), or put an installed cc45 on PATH (make install), or set M65_BIN)
+      $(error No MEGA65 toolchain: build M65Compiler in ../m65compiler (make there), or put an installed cc45 on PATH (make install), or set M65_BIN)
     endif
   endif
 endif
