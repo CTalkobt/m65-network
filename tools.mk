@@ -1,9 +1,9 @@
 # tools.mk — where an example's Makefile finds the toolchain (#934)
 #
 # Each example's Makefile sets ROOT (the compiler's tree, from its directory:
-# ../../.. for examples/c/NAME) and includes this file. In the compiler's
-# repository (these examples are its submodule examples/) and with its tools
-# built there, they are ROOT/bin's, with ROOT/lib's headers and libraries.
+# ../../../m65compiler for c/NAME, a checkout beside this repository) and
+# includes this file. With the compiler's tools built there, they are
+# ROOT/bin's, with ROOT/lib's headers and libraries.
 # Anywhere else, an installed toolchain (make install) on PATH: cc45 finds
 # its own headers, and the libraries are in its PREFIX/lib/cc45 (the tools
 # named by their full paths: a rule may list one as a prerequisite).

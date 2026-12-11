@@ -10,8 +10,8 @@
 #
 # On a MEGA65 with the disk mounted:  RUN "SSHTERM"
 
-ROOT = ../../..
-include $(ROOT:%/..=%)/tools.mk
+ROOT = ../../../m65compiler
+include ../../tools.mk
 PC_IP ?= 192.168.1.96
 
 TARGET = sshterm.prg

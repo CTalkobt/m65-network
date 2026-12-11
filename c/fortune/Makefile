@@ -6,8 +6,8 @@
 #
 # On a MEGA65 with the disk mounted:  RUN "FORTUNE"
 
-ROOT = ../../..
-include $(ROOT:%/..=%)/tools.mk
+ROOT = ../../../m65compiler
+include ../../tools.mk
 TARGET = fortune.prg
 
 .PHONY: all clean demo demo-prg

@@ -6,8 +6,8 @@
 #
 # On a MEGA65 with the disk mounted:  RUN "HTTPSGET" : REM EXAMPLE.COM/
 
-ROOT = ../../..
-include $(ROOT:%/..=%)/tools.mk
+ROOT = ../../../m65compiler
+include ../../tools.mk
 TARGET = https_get.prg
 
 .PHONY: all clean

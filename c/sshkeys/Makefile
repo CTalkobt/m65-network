@@ -11,8 +11,8 @@
 #
 # On a MEGA65 with the disk mounted:  RUN "SSHKEYGEN"  /  RUN "SSHCOPYID"
 
-ROOT = ../../..
-include $(ROOT:%/..=%)/tools.mk
+ROOT = ../../../m65compiler
+include ../../tools.mk
 PC_IP ?= 192.168.1.96
 
 .PHONY: all clean demo demo-prg keygen-demo

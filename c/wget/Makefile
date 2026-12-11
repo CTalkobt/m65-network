@@ -6,8 +6,8 @@
 #
 # On a MEGA65 with the disk mounted:  RUN "WGET" : REM EXAMPLE.COM/
 
-ROOT = ../../..
-include $(ROOT:%/..=%)/tools.mk
+ROOT = ../../../m65compiler
+include ../../tools.mk
 TARGET = wget.prg
 
 .PHONY: all clean

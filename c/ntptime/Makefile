@@ -10,8 +10,8 @@
 # Or send it with etherload (no RUN line) and type
 #   RUN : REM POOL.NTP.ORG, -5
 
-ROOT = ../../..
-include $(ROOT:%/..=%)/tools.mk
+ROOT = ../../../m65compiler
+include ../../tools.mk
 TARGET = ntptime.prg
 
 .PHONY: all clean check

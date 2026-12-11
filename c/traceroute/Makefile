@@ -8,8 +8,8 @@
 # Or send it with etherload (no RUN line: no host) and type
 #   RUN : REM WWW.CNN.COM
 
-ROOT = ../../..
-include $(ROOT:%/..=%)/tools.mk
+ROOT = ../../../m65compiler
+include ../../tools.mk
 TARGET = traceroute.prg
 
 .PHONY: all clean

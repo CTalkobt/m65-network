@@ -6,8 +6,8 @@
 #
 # On a MEGA65 with the disk mounted:  RUN "WEATHER" : REM LONDON
 
-ROOT = ../../..
-include $(ROOT:%/..=%)/tools.mk
+ROOT = ../../../m65compiler
+include ../../tools.mk
 TARGET = weather.prg
 
 .PHONY: all clean
